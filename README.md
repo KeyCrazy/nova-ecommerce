@@ -1,25 +1,41 @@
-# Nova Ecommerce
+# NOVA · Ecommerce
 
-## Instalacion
+Tienda construida de forma acumulativa por varios grupos con React + Vite (JavaScript).
+Datos desde [DummyJSON](https://dummyjson.com), una API educativa: las escrituras se simulan y no se persisten.
 
-1. Instala Node.js 20.19 o una version posterior compatible.
-2. Abre una terminal en la carpeta del proyecto.
-3. Instala las dependencias:
+## Instalación
 
-   ```bash
-   npm install
-   ```
+    npm install
+    npm run dev
 
-4. Inicia el servidor de desarrollo:
+## Estructura
 
-   ```bash
-   npm run dev
-   ```
+    src/
+    ├── app/          rutas y proveedores
+    ├── components/   interfaz compartida
+    ├── features/     catalogo, carrito, checkout, detalle, cuenta
+    ├── services/     cliente HTTP
+    ├── types/        contratos compartidos (JSDoc)
+    └── styles/       estilos de la tienda
+    docs/             arquitectura y mediciones
 
-5. Abre `http://localhost:5174` en el navegador.
+## Contratos compartidos
 
-Para crear una version de produccion:
+- `src/types/producto.js`: typedef `Producto` y `RespuestaPaginada`.
+- `src/services/productosService.js`: `obtenerProductos({ q, limit, skip, signal })`.
+- `src/features/catalogo/useCatalogo.js`: `useCatalogo({ q, pagina })` devuelve
+  `{ productos, total, cargando, error, reintentar, limit }`.
 
-```bash
-npm run build
-```
+## Cómo colaborar
+
+1. Haz un fork del repositorio principal y ábrelo en VS Code.
+2. Conecta el upstream: `git remote add upstream <URL del repo principal>`.
+3. Antes de empezar, actualiza: `git fetch upstream && git merge upstream/main`.
+4. Trabaja en una rama propia: `git checkout -b feat/mi-tema`.
+5. Al terminar, abre un pull request hacia el repositorio principal.
+
+## Convenciones
+
+- Se usa JavaScript (`.js` / `.jsx`), no TypeScript.
+- Los IDs de producto son números y se comparten entre detalle y favoritos.
+- No se usan pagos reales ni credenciales reales.
