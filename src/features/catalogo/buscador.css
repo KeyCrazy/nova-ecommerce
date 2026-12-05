@@ -83,6 +83,37 @@
   text-decoration: underline;
 }
 
+.buscador--navbar {
+  margin-bottom: 0;
+}
+
+.buscador--navbar .buscador__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.buscador--navbar .buscador__contenedor input {
+  height: 58px;
+  padding: 0 20px 0 58px;
+  border-color: var(--nova-borde);
+  border-radius: 6px;
+  background: var(--nova-gris);
+  font-size: 18px;
+}
+
+.buscador--navbar .buscador__contenedor input:focus {
+  outline-color: var(--nova-naranja);
+}
+
+.buscador--navbar .buscador__boton,
+.buscador--navbar .buscador__limpiar {
+  display: none;
+}
+
 .buscador__boton:focus-visible,
 .buscador__limpiar:focus-visible {
   outline: 2px solid var(--catalogo-tinta);

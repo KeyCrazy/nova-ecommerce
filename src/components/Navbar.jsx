@@ -12,6 +12,7 @@ const CATEGORIAS = [
 function Navbar({
   categoriaActiva = 'todo',
   onCategoria = () => {},
+  buscador = null,
 }) {
   return (
     <header className="navbar">
@@ -30,6 +31,7 @@ function Navbar({
           <span className="navbar__marca">NOVA</span>
           <span className="navbar__sub">Tecnología</span>
         </a>
+        {buscador}
       </div>
 
       <nav className="navbar__categorias" aria-label="Categorías">
