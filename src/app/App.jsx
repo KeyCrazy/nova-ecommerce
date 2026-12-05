@@ -56,7 +56,18 @@ function App() {
 
   return (
     <>
-      <Navbar />
+      <Navbar
+        buscador={
+          <Buscador
+            texto={texto}
+            consulta={consulta}
+            onTextoChange={setTexto}
+            onBuscar={buscar}
+            onLimpiar={limpiarBusqueda}
+            enNavbar
+          />
+        }
+      />
 
       <main className="contenedor">
         <CatalogoVista
@@ -68,15 +79,6 @@ function App() {
           onReintentar={reintentar}
           onLimpiar={limpiarBusqueda}
           cantidadSkeletons={limit}
-          controles={
-            <Buscador
-              texto={texto}
-              consulta={consulta}
-              onTextoChange={setTexto}
-              onBuscar={buscar}
-              onLimpiar={limpiarBusqueda}
-            />
-          }
           paginacion={
             !cargando && !error && productos.length > 0 ? (
               <Paginacion

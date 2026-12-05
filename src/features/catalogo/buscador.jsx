@@ -7,11 +7,16 @@ function Buscador({
   onTextoChange,
   onBuscar,
   onLimpiar,
+  enNavbar = false,
 }) {
   const hayBusqueda = Boolean(texto.trim() || consulta);
 
   return (
-    <form className="buscador" role="search" onSubmit={onBuscar}>
+    <form
+      className={`buscador${enNavbar ? ' buscador--navbar' : ''}`}
+      role="search"
+      onSubmit={onBuscar}
+    >
       <label htmlFor="busqueda-catalogo" className="buscador__label">
         Buscar productos
       </label>
