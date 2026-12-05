@@ -1,14 +1,18 @@
 
-import './Buscador.css';
+import './buscador.css';
 
-function Buscador({ texto, onTextoChange, onBuscar }) {
+function Buscador({
+  texto,
+  consulta,
+  onTextoChange,
+  onBuscar,
+  onLimpiar,
+}) {
+  const hayBusqueda = Boolean(texto.trim() || consulta);
+
   return (
-    <form
-      className="buscador"
-      role="search"
-      onSubmit={onBuscar}
-    >
-      <label htmlFor="busqueda" className="buscador__label">
+    <form className="buscador" role="search" onSubmit={onBuscar}>
+      <label htmlFor="busqueda-catalogo" className="buscador__label">
         Buscar productos
       </label>
 
@@ -40,14 +44,25 @@ function Buscador({ texto, onTextoChange, onBuscar }) {
         </svg>
 
         <input
-          id="busqueda"
+          id="busqueda-catalogo"
           type="search"
           placeholder="Busca un producto, una marca…"
           value={texto}
           onChange={(e) => onTextoChange(e.target.value)}
         />
 
-        <button type="submit">
+        {hayBusqueda && (
+          <button
+            type="button"
+            className="buscador__limpiar"
+            onClick={onLimpiar}
+            aria-label="Limpiar búsqueda"
+          >
+            Limpiar
+          </button>
+        )}
+
+        <button type="submit" className="buscador__boton">
           Buscar
         </button>
       </div>

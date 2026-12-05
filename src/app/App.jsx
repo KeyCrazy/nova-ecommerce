@@ -71,8 +71,10 @@ function App() {
           controles={
             <Buscador
               texto={texto}
+              consulta={consulta}
               onTextoChange={setTexto}
               onBuscar={buscar}
+              onLimpiar={limpiarBusqueda}
             />
           }
           paginacion={

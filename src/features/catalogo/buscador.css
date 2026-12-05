@@ -4,12 +4,14 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  margin-bottom: 1.5rem;
 }
 
 .buscador__label {
   font-size: 14px;
   font-weight: 600;
-  color: var(--nova-texto);
+  color: var(--catalogo-tinta);
+  text-align: center;
 }
 
 .buscador__contenedor {
@@ -22,54 +24,84 @@
 .buscador__lupa {
   position: absolute;
   left: 16px;
-  color: var(--nova-texto);
+  color: var(--catalogo-tinta);
   pointer-events: none;
+  flex-shrink: 0;
 }
 
 .buscador__contenedor input {
   width: 100%;
   min-width: 0;
   height: 58px;
-  padding: 0 110px 0 52px;
-  border: 1px solid var(--nova-borde);
+  padding: 0 225px 0 52px;
+  border: 1px solid var(--catalogo-linea);
   border-radius: 6px;
-  background: var(--nova-gris);
-  color: var(--nova-texto);
+  background: var(--catalogo-superficie);
+  color: var(--catalogo-tinta);
   font: inherit;
   font-size: 16px;
 }
 
 .buscador__contenedor input:focus {
-  outline: 2px solid var(--nova-naranja);
+  outline: 2px solid var(--catalogo-acento);
   outline-offset: 1px;
   background: #fff;
 }
 
-.buscador__contenedor button {
+.buscador__boton {
   position: absolute;
   right: 6px;
   height: 46px;
-  padding: 0 16px;
+  padding: 0 18px;
   border: none;
   border-radius: 5px;
-  background: var(--nova-naranja);
+  background: #ff5722;
   color: #fff;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
 }
 
-.buscador__contenedor button:hover {
-  filter: brightness(0.9);
+.buscador__boton:hover {
+  background: #e64a19;
+}
+
+.buscador__limpiar {
+  position: absolute;
+  right: 112px;
+  padding: 8px 10px;
+  border: none;
+  background: transparent;
+  color: var(--catalogo-acento);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.buscador__limpiar:hover {
+  text-decoration: underline;
+}
+
+.buscador__boton:focus-visible,
+.buscador__limpiar:focus-visible {
+  outline: 2px solid var(--catalogo-tinta);
+  outline-offset: 2px;
 }
 
 @media (max-width: 480px) {
   .buscador__contenedor input {
+    padding-right: 170px;
     font-size: 14px;
-    padding-right: 90px;
   }
 
-  .buscador__contenedor button {
+  .buscador__boton {
     padding: 0 10px;
+  }
+
+  .buscador__limpiar {
+    right: 88px;
+    font-size: 12px;
+    padding: 8px 5px;
   }
 }
