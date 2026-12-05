@@ -1,3 +1,4 @@
+
 import '../styles/Navbar.css';
 
 const CATEGORIAS = [
@@ -9,9 +10,6 @@ const CATEGORIAS = [
 ];
 
 function Navbar({
-  texto,
-  onTextoChange,
-  onBuscar,
   categoriaActiva = 'todo',
   onCategoria = () => {},
 }) {
@@ -23,28 +21,15 @@ function Navbar({
       </div>
 
       <div className="navbar__principal">
-        <a href="#inicio" className="navbar__logo" aria-label="NOVA Tecnología, inicio">
+        <a
+          href="#inicio"
+          className="navbar__logo"
+          aria-label="NOVA Tecnología, inicio"
+        >
           <span className="navbar__slash" aria-hidden="true" />
           <span className="navbar__marca">NOVA</span>
           <span className="navbar__sub">Tecnología</span>
         </a>
-
-        <form className="navbar__buscador" role="search" onSubmit={onBuscar}>
-          <label htmlFor="busqueda" className="sr-only">
-            Buscar productos
-          </label>
-          <svg className="navbar__lupa" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-            <circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" strokeWidth="2" />
-            <line x1="15" y1="15" x2="21" y2="21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-          </svg>
-          <input
-            id="busqueda"
-            type="search"
-            placeholder="Busca un producto, una marca…"
-            value={texto}
-            onChange={(e) => onTextoChange(e.target.value)}
-          />
-        </form>
       </div>
 
       <nav className="navbar__categorias" aria-label="Categorías">
@@ -52,8 +37,12 @@ function Navbar({
           <button
             key={cat.id}
             type="button"
-            className={`navbar__cat ${categoriaActiva === cat.id ? 'navbar__cat--activa' : ''}`}
-            aria-current={categoriaActiva === cat.id ? 'page' : undefined}
+            className={`navbar__cat ${
+              categoriaActiva === cat.id ? 'navbar__cat--activa' : ''
+            }`}
+            aria-current={
+              categoriaActiva === cat.id ? 'page' : undefined
+            }
             onClick={() => onCategoria(cat.id)}
           >
             {cat.etiqueta}

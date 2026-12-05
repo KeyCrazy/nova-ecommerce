@@ -6,7 +6,7 @@ function textoResultados(total, consulta) {
 }
 
 export default function CatalogoCabecera({
-  titulo = "NOVA",
+  titulo = "EXPLORA EL CATÁLOGO",
   total,
   consulta,
   cargando,
