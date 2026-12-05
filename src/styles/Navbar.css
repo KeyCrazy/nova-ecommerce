@@ -1,0 +1,146 @@
+:root {
+  --nova-oscuro: #161a23;
+  --nova-naranja: #ff5a1f;
+  --nova-texto: #1c1f26;
+  --nova-gris: #f1f2f5;
+  --nova-borde: #e3e5ea;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.navbar {
+  background: #fff;
+  color: var(--nova-texto);
+  font-family: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+}
+
+/* Barra superior oscura */
+.navbar__aviso {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 6%;
+  background: var(--nova-oscuro);
+  color: #fff;
+  font-size: 14px;
+}
+.navbar__aviso a {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* Logo + buscador */
+.navbar__principal {
+  display: grid;
+  grid-template-columns: 1fr minmax(280px, 712px) 1fr;
+  align-items: center;
+  padding: 24px 6%;
+}
+
+.navbar__logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  color: var(--nova-oscuro);
+  text-decoration: none;
+}
+.navbar__slash {
+  width: 8px;
+  height: 44px;
+  background: var(--nova-naranja);
+  transform: skewX(-14deg);
+}
+.navbar__marca {
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+.navbar__sub {
+  writing-mode: vertical-rl;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.navbar__buscador {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.navbar__lupa {
+  position: absolute;
+  left: 20px;
+  color: var(--nova-texto);
+  pointer-events: none;
+}
+.navbar__buscador input {
+  width: 100%;
+  height: 58px;
+  padding: 0 20px 0 58px;
+  border: 1px solid var(--nova-borde);
+  border-radius: 6px;
+  background: var(--nova-gris);
+  font: inherit;
+  font-size: 18px;
+  align-items: center;
+  color: var(--nova-texto);
+}
+.navbar__buscador input:focus {
+  outline: 2px solid var(--nova-naranja);
+  outline-offset: 1px;
+  background: #fff;
+}
+
+/* Categorías */
+.navbar__categorias {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  border-top: 1px solid var(--nova-borde);
+}
+.navbar__cat {
+  padding: 22px 0 18px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--nova-texto);
+  cursor: pointer;
+}
+.navbar__cat:hover,
+.navbar__cat--activa {
+  border-bottom-color: var(--nova-naranja);
+}
+
+/* Móvil */
+@media (max-width: 720px) {
+  .navbar__aviso {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .navbar__principal {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .navbar__categorias {
+    justify-content: flex-start;
+    gap: 28px;
+    padding: 0 6%;
+    overflow-x: auto;
+  }
+  .navbar__cat {
+    white-space: nowrap;
+  }
+}
