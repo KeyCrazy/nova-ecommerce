@@ -60,7 +60,7 @@ function CarritoLinea({ linea, onCambiarCantidad, onRetirar }) {
   );
 }
 
-export default function CarritoResumen() {
+export default function CarritoResumen({ onCerrar }) {
   const { lineas, unidades, total, cambiarCantidad, retirar, vaciar } =
     useCarrito();
 
@@ -72,11 +72,23 @@ export default function CarritoResumen() {
         <h2 id="carrito-titulo" className="carrito__titulo">
           Tu carrito
         </h2>
-        {hayLineas && (
-          <button type="button" className="carrito__vaciar" onClick={vaciar}>
-            Vaciar
-          </button>
-        )}
+        <div className="carrito__cabecera-acciones">
+          {hayLineas && (
+            <button type="button" className="carrito__vaciar" onClick={vaciar}>
+              Vaciar
+            </button>
+          )}
+          {onCerrar && (
+            <button
+              type="button"
+              className="carrito__cerrar"
+              aria-label="Cerrar carrito"
+              onClick={onCerrar}
+            >
+              ×
+            </button>
+          )}
+        </div>
       </header>
 
       {hayLineas ? (

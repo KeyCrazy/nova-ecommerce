@@ -11,6 +11,7 @@ export default function CatalogoVista({
   consulta = "",
   onReintentar,
   onLimpiar,
+  onAnadido,
   controles = null,
   paginacion = null,
   cantidadSkeletons = 6,
@@ -28,7 +29,7 @@ export default function CatalogoVista({
   } else if (productos.length === 0) {
     contenido = <EstadoVacio consulta={consulta} onLimpiar={onLimpiar} />;
   } else {
-    contenido = <CatalogoGrid productos={productos} />;
+    contenido = <CatalogoGrid productos={productos} onAnadido={onAnadido} />;
   }
 
   return (
