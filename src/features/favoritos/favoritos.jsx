@@ -159,9 +159,23 @@ export default function Favoritos({ onVerProducto, onAnadido }) {
       </div>
 
       <div className="favoritos__ayuda">
-        <span>Sin límite de precio. 0 o vacío desactiva el límite.</span>
+        <div className="favoritos__precio-ayuda">
+          <span>Sin límite de precio. 0 o vacío desactiva el límite.</span>
 
-        <button type="button" onClick={restablecerFiltros}>
+          {precioMaximo !== '' && Number(precioMaximo) !== 0 && (
+            <button
+              type="button"
+              onClick={() => setPrecioMaximo('')}
+            >
+              Quitar límite de precio
+            </button>
+          )}
+        </div>
+
+        <button
+          type="button"
+          onClick={restablecerFiltros}
+        >
           Restablecer filtros
         </button>
       </div>

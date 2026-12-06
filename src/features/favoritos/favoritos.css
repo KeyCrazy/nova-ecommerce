@@ -124,13 +124,23 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  width: 100%;
   margin-top: 20px;
   color: #555965;
   font-family: var(--sans);
   font-size: 14px;
 }
 
+.favoritos__precio-ayuda {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
 .favoritos__ayuda button {
+  flex-shrink: 0;
   border: 0;
   background: none;
   color: #263dd4;
@@ -204,7 +214,6 @@
   background: #f7c5c5;
   border-color: #d51f49;
 }
-
 
 .producto-card__favorito:focus-visible {
   outline: 8px solid #263dd4;
@@ -290,7 +299,11 @@
 
   .favoritos__ayuda {
     align-items: flex-start;
-    flex-direction: column;
+    flex-wrap: wrap;
+  }
+
+  .favoritos__precio-ayuda {
+    align-items: flex-start;
   }
 
   .favoritos__grid {

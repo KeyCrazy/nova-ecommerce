@@ -1,7 +1,7 @@
-
 import { useEffect, useState } from 'react';
 import { formatearUSD } from '../../utils/formato';
 import { useCarrito } from '../carrito/useCarrito';
+import { useFavoritos } from '../favoritos/favoritosContext';
 import './productoIndividual.css';
 
 export default function ProductoIndividual({ id, onVolver, onAnadido }) {
@@ -11,6 +11,7 @@ export default function ProductoIndividual({ id, onVolver, onAnadido }) {
   const [error, setError] = useState('');
 
   const { anadir } = useCarrito();
+  const { favoritos, alternarFavorito } = useFavoritos();
 
   useEffect(() => {
     const controller = new AbortController();
@@ -53,6 +54,10 @@ export default function ProductoIndividual({ id, onVolver, onAnadido }) {
     onAnadido?.();
   };
 
+  const manejarFavorito = () => {
+    alternarFavorito(producto);
+  };
+
   if (cargando) {
     return (
       <main className="producto-individual estado">
@@ -72,13 +77,16 @@ export default function ProductoIndividual({ id, onVolver, onAnadido }) {
     );
   }
 
+  const favorito = favoritos.some(
+  (item) => String(item.id) === String(producto.id)
+);
+
   const imagenes = producto.images?.length
     ? producto.images
     : [producto.thumbnail];
 
   return (
     <main className="producto-individual">
-
       <nav className="producto-individual__migas">
         <button onClick={onVolver}>Colección</button>
         <span>/</span>
@@ -86,9 +94,7 @@ export default function ProductoIndividual({ id, onVolver, onAnadido }) {
       </nav>
 
       <section className="producto-individual__contenido">
-
         <div className="producto-individual__galeria">
-
           <div className="producto-individual__imagen">
             <img
               src={imagenSeleccionada}
@@ -113,11 +119,9 @@ export default function ProductoIndividual({ id, onVolver, onAnadido }) {
               </button>
             ))}
           </div>
-
         </div>
 
         <div className="producto-individual__informacion">
-
           <p className="producto-individual__marca">
             {producto.brand || producto.category}
           </p>
@@ -148,8 +152,26 @@ export default function ProductoIndividual({ id, onVolver, onAnadido }) {
             Añadir a la bolsa
           </button>
 
-          <div className="producto-individual__servicios">
+          <button
+            type="button"
+            className={`producto-individual__favorito ${
+              favorito ? 'producto-individual__favorito--activo' : ''
+            }`}
+            onClick={manejarFavorito}
+            aria-pressed={favorito}
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path
+                d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"
+                fill="currentColor"
+                stroke="currentColor"
+                strokeWidth="1.5"
+              />
+            </svg>
+            {favorito ? 'Quitar de fav' : 'Guardar en fav'}
+          </button>
 
+          <div className="producto-individual__servicios">
             <div className="producto-individual__servicio">
               <span>Envío</span>
               <span>{producto.shippingInformation || 'No disponible'}</span>
@@ -164,11 +186,10 @@ export default function ProductoIndividual({ id, onVolver, onAnadido }) {
               <span>Devoluciones</span>
               <span>{producto.returnPolicy || 'No disponible'}</span>
             </div>
-
           </div>
-
         </div>
       </section>
     </main>
   );
 }
+
