@@ -104,13 +104,21 @@ function App() {
     window.scrollTo(0, 0);
   };
 
-  const abrirFavoritos = () => {
-    window.history.pushState({}, '', '/favoritos');
 
+const abrirFavoritos = () => {
+  if (vista === 'favoritos' && !productoId) {
+    window.history.pushState({}, '', '/');
+    setVista('catalogo');
+    setProductoId(null);
+  } else {
+    window.history.pushState({}, '', '/favoritos');
     setProductoId(null);
     setVista('favoritos');
-    window.scrollTo(0, 0);
-  };
+  }
+
+  window.scrollTo(0, 0);
+};
+
 
   const volverCatalogo = () => {
     const destino = vistaAnterior === 'favoritos' ? '/favoritos' : '/';
@@ -149,7 +157,7 @@ function App() {
           <>
             <button
               type="button"
-              className="favoritos-boton"
+              className={`favoritos-boton ${vista === 'favoritos' && !productoId ? 'favoritos-boton--activo' : ''}`}
               onClick={abrirFavoritos}
               aria-label={`Ver favoritos, ${cantidadFavoritos} productos`}
             >

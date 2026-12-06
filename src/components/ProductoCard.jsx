@@ -1,4 +1,3 @@
-
 import { formatearUSD } from "../utils/formato";
 import { useFavoritos } from "../features/favoritos/favoritosContext.jsx";
 
