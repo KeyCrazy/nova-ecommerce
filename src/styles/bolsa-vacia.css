@@ -1,0 +1,146 @@
+/* Solo afecta al estado vacío del componente BolsaCompra. */
+.bolsa-compra .bolsa-vacia {
+  padding: 3rem 0 1rem;
+  text-align: left;
+  color: var(--nova-oscuro);
+}
+.bolsa-compra .bolsa-vacia h3 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.45rem, 4vw, 1.8rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+.bolsa-compra .bolsa-vacia p {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #59616d;
+  margin: 0 0 1.85rem;
+}
+.bolsa-compra .bolsa-vacia .bolsa-vacia-accion {
+  width: fit-content;
+  max-width: 100%;
+  min-height: 3.3rem;
+  margin: 0;
+  padding: .9rem 1.4rem;
+  font-size: .95rem;
+  text-align: center;
+}
+.bolsa-compra .bolsa-vacia-accion:focus-visible {
+  outline: 2px solid var(--nova-oscuro);
+  outline-offset: 3px;
+}
+
+/* Bolsa: solo la lista de productos se desplaza verticalmente. */
+.carrito-panel.checkout-carrito-panel {
+  width: min(32rem, 100%);
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.checkout-carrito-panel .bolsa-compra {
+  flex: 1 1 0;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  padding: 1rem clamp(1rem, 4vw, 2rem);
+}
+.bolsa-compra .bolsa-cabecera {
+  flex: 0 0 auto;
+  padding-bottom: 1.5rem;
+}
+.bolsa-compra .bolsa-lineas {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #909090 transparent;
+  scrollbar-gutter: stable;
+  padding-right: .35rem;
+}
+.bolsa-compra .bolsa-lineas li {
+  grid-template-columns: clamp(4rem, 22vw, 6.9rem) minmax(0, 1fr);
+  gap: 1.2rem;
+  padding: 1.65rem 0;
+}
+.bolsa-compra .bolsa-lineas img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: .15rem;
+}
+.bolsa-compra .bolsa-lineas li > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.bolsa-compra .bolsa-lineas p { margin: 1rem 0; font-size: .85rem; }
+.bolsa-compra .bolsa-controles button { min-width: 2.3rem; min-height: 2.3rem; }
+.bolsa-compra .bolsa-pie {
+  flex: 0 0 auto;
+  margin-top: 0;
+  padding-top: 1rem;
+  background: #fff;
+}
+.bolsa-compra .bolsa-pie .checkout-total { margin-top: .35rem; font-size: 1.1rem; }
+.bolsa-compra .bolsa-pie .checkout-primario { min-height: 3.25rem; }
+.bolsa-compra .bolsa-pie .checkout-volver { margin: 1rem auto 0; }
+@media (max-height: 600px) {
+  .bolsa-compra .bolsa-cabecera { padding-bottom: .6rem; }
+  .bolsa-compra .bolsa-pie { padding-top: .5rem; }
+  .bolsa-compra .bolsa-pie p { margin: .4rem 0; }
+  .bolsa-compra .bolsa-pie .checkout-primario { margin-top: .5rem; min-height: 2.5rem; }
+  .bolsa-compra .bolsa-pie .checkout-volver { margin: .3rem auto 0; }
+}
+
+
+/* Tipografía del panel de bolsa según las medidas del inspector. */
+.bolsa-compra .bolsa-cabecera h2 {
+  font-family: var(--compra-titulos, 'Barlow Condensed', sans-serif);
+  color: var(--compra-texto, #191b24);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: normal;
+  margin: 0;
+}
+.bolsa-compra .bolsa-cabecera h2 small {
+  font: inherit;
+  font-size: .75em;
+  color: var(--compra-secundario, #555965);
+}
+.bolsa-compra .bolsa-cabecera p {
+  color: var(--compra-secundario, #555965);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+/* En BolsaCompra.jsx el nombre de cada producto es un strong. */
+.bolsa-compra .bolsa-lineas li > div > strong,
+.bolsa-compra .bolsa-lineas li h3 {
+  display: block;
+  font-family: var(--compra-fuente, 'Source Sans 3', sans-serif);
+  color: var(--compra-texto, #191b24);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0;
+}
+.bolsa-compra .bolsa-pie .checkout-total {
+  font-family: var(--compra-fuente, 'Source Sans 3', sans-serif);
+  color: var(--compra-texto, #191b24);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.46;
+}
+.bolsa-compra .bolsa-pie .checkout-total strong { font-weight: 700; }
+.bolsa-compra .bolsa-vacia h3 {
+  font-family: var(--compra-fuente, 'Source Sans 3', sans-serif);
+  color: var(--compra-texto, #191b24);
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.12;
+}
+.bolsa-compra .bolsa-vacia p,
+.bolsa-compra .bolsa-pie p { color: var(--compra-secundario, #555965); }
+.bolsa-compra button { font-family: var(--compra-fuente, 'Source Sans 3', sans-serif); }
