@@ -1,4 +1,3 @@
-
 import '../styles/Navbar.css';
 
 const CATEGORIAS = [
@@ -13,6 +12,7 @@ function Navbar({
   categoriaActiva = 'todo',
   onCategoria = () => {},
   buscador = null,
+  acciones = null,
 }) {
   return (
     <header className="navbar">
@@ -32,6 +32,7 @@ function Navbar({
           <span className="navbar__sub">Tecnología</span>
         </a>
         {buscador}
+        {acciones && <div className="navbar__acciones">{acciones}</div>}
       </div>
 
       <nav className="navbar__categorias" aria-label="Categorías">
