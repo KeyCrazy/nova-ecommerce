@@ -1,0 +1,17 @@
+{
+  "seleccion": "TU SELECCIÓN",
+  "titulo": "LA BOLSA",
+  "cerrar": "Cerrar bolsa",
+  "vacia": {
+    "titulo": "Aquí empieza tu selección.",
+    "descripcion": "Explora el catálogo y añade lo que te guste.",
+    "accion": "Explorar colección ↗"
+  },
+  "restar": "Restar",
+  "anadir": "Añadir",
+  "retirar": "Retirar",
+  "total": "Total",
+  "aviso": "Sin cobros reales. Compra de práctica.",
+  "comprar": "Continuar con mi compra ↗",
+  "explorar": "Seguir explorando"
+}

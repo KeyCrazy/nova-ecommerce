@@ -1,0 +1,222 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Source+Sans+3:wght@400;500;600;700;800&display=swap');
+
+.checkout { width: min(74rem, 100%); box-sizing: border-box; margin: 0 auto; padding: 2rem clamp(1rem, 4vw, 3rem); color: var(--text-h); }
+.checkout h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin: 1rem 0; }
+.checkout-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.checkout-card { border: 1px solid var(--border); border-radius: 1rem; padding: clamp(1rem, 3vw, 1.75rem); background: var(--bg); box-shadow: var(--shadow); min-width: 0; }
+.checkout-card h2 { margin-bottom: 1rem; }
+.checkout-card p + p { margin-top: .75rem; }
+.checkout-aviso { padding: .85rem 1rem; margin: 0 0 1.5rem; background: var(--nova-gris); color: var(--nova-texto); border: 1px solid var(--nova-borde); border-radius: .75rem; }
+.checkout-campos { display: grid; gap: 1rem; border: 0; margin: 0; padding: 0; min-width: 0; }
+.checkout-legend { padding: 0; margin-bottom: .75rem; color: var(--text); font-size: .9rem; }
+.checkout-campo { display: grid; gap: .35rem; }
+.checkout-campo label { font-weight: 600; font-size: .9rem; }
+.checkout-campo input, .checkout-campo select { box-sizing: border-box; width: 100%; border: 1px solid var(--border); border-radius: .55rem; min-height: 2.8rem; padding: .65rem .8rem; background: var(--bg); color: var(--text-h); font: inherit; }
+.checkout-campo [aria-invalid="true"] { border-color: #c24141; }
+.checkout-error { color: #b42318; font-size: .85rem; }
+@media (prefers-color-scheme: dark) { .checkout-error { color: #fca5a5; } }
+.checkout-primario { display: block; width: 100%; margin-top: 1.2rem; padding: .85rem 1rem; border: 0; border-radius: .65rem; background: var(--nova-oscuro); color: white; font: inherit; font-weight: 650; cursor: pointer; }
+.checkout-primario:disabled, .checkout-volver:disabled { opacity: .55; cursor: not-allowed; }
+.checkout-volver { border: 0; background: transparent; color: var(--text-h); padding: .5rem 0; font: inherit; cursor: pointer; text-decoration: underline; }
+.checkout button:focus-visible, .checkout input:focus-visible, .checkout select:focus-visible, .checkout-primario:focus-visible { outline: 2px solid var(--nova-naranja); outline-offset: 3px; }
+.checkout-lineas { list-style: none; padding: 0; margin: 0; }
+.checkout-lineas li { display: flex; gap: .75rem; align-items: center; padding: .9rem 0; border-bottom: 1px solid var(--border); }
+.checkout-lineas img { object-fit: contain; border-radius: .5rem; flex-shrink: 0; }
+.checkout-lineas li div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.checkout-lineas small { display: block; color: var(--text); }
+.checkout-total { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; font-weight: 600; }
+.checkout-panel-accion { padding: 0 1rem 1rem; }
+@media (max-width: 48rem) { .checkout-grid { grid-template-columns: minmax(0, 1fr); } }
+
+.checkout-carrito-panel { display: flex; flex-direction: column; }
+.checkout-carrito-panel.carrito-panel .carrito { min-height: 0; flex: 1 0 auto; }
+.checkout-carrito-panel .checkout-panel-accion { position: sticky; bottom: 0; background: #fff; }
+/* Grupo 3: bolsa y checkout según la referencia de la exposición. */
+.checkout, .bolsa-compra { color-scheme: light; color: #161a23; font-family: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif; }
+.checkout { max-width: 58rem; padding: 2.5rem 1.5rem 4rem; background: white; font-size: .85rem; }
+.checkout h1, .bolsa-cabecera h2 { color: #161a23; font-family: 'Arial Narrow', 'Impact', sans-serif; font-weight: 800; letter-spacing: -.035em; }
+.checkout h1 { font-size: clamp(2rem, 4vw, 2.6rem); margin: 1.5rem 0 1rem; }
+.checkout h2 { color: #161a23; font-size: 1.05rem; font-weight: 750; }
+.checkout-aviso { padding: 0; border: 0; border-radius: 0; background: none; color: #59616d; max-width: 39rem; line-height: 1.65; margin-bottom: 2rem; }
+.checkout-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3rem); }
+.checkout-card { background: #f2f3f6; border: 0; border-radius: 0; box-shadow: none; padding: 1.5rem; }
+.checkout-form h2 { margin-bottom: 1.3rem; }
+.checkout-datos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.checkout-campo label { font-size: .8rem; font-weight: 400; }
+.checkout-campo input { border: 1px solid #bfc3cb; border-radius: 2px; color: #161a23; background: white; font-size: .9rem; }
+.checkout-metodos { border: 0; padding: 0; margin: .7rem 0; display: grid; gap: .6rem; min-width: 0; }
+.checkout-metodos legend { font-size: 1.05rem; font-weight: 750; padding: 0; margin-bottom: 1rem; }
+.checkout-radio { display: flex; gap: .65rem; align-items: center; border: 1px solid #c4c8c5; padding: 1rem; cursor: pointer; }
+.checkout-radio small { margin-left: auto; color: #626977; font-size: .68rem; }
+.checkout input[type=radio], .checkout input[type=checkbox] { accent-color: #2937d0; }
+.checkout-acepto { display: flex; align-items: start; gap: .5rem; font-size: .8rem; }
+.checkout-primario { background: #2835cf; border-radius: 2px; font-size: .85rem; text-align: left; padding: .85rem 1rem; }
+.checkout-primario:hover:not(:disabled) { background: #202bb0; }
+.checkout-volver { color: #404853; font-size: .8rem; }
+.checkout-lineas li { padding: 1.1rem 0; font-size: .8rem; border-color: #d5d7dd; }
+.checkout-lineas li strong { font-weight: 550; }
+.checkout-lineas img { width: 3.25rem; height: 3.25rem; }
+.checkout-lineas small, .checkout-nota { color: #626977; font-size: .75rem; }
+.checkout-nota { line-height: 1.7; margin-top: 1.25rem; }
+.checkout-total { font-weight: 400; }
+.bolsa-compra { min-height: 100%; box-sizing: border-box; display: flex; flex-direction: column; padding: 1.5rem; background: #fff; font-size: .85rem; }
+.bolsa-cabecera { display: flex; justify-content: space-between; align-items: start; padding-bottom: 1rem; border-bottom: 1px solid #d8d9de; }
+.bolsa-cabecera p { font-size: .65rem; letter-spacing: .09em; margin-bottom: .6rem; }
+.bolsa-cabecera h2 { font-size: 1.65rem; margin: 0; }
+.bolsa-cabecera small { font: 700 .9rem system-ui; }
+.bolsa-cerrar { border: 0; background: none; color: #161a23; font-size: 1.6rem; cursor: pointer; }
+.bolsa-lineas { list-style: none; padding: 0; margin: 0; }
+.bolsa-lineas li { display: grid; grid-template-columns: 5rem 1fr; gap: 1rem; border-bottom: 1px solid #d8d9de; padding: 1.3rem 0; }
+.bolsa-lineas img { width: 5rem; height: 5rem; background: #f2f3f6; object-fit: contain; }
+.bolsa-lineas p { margin: .65rem 0; font-size: .75rem; }
+.bolsa-controles { display: flex; gap: .55rem; align-items: center; flex-wrap: wrap; }
+.bolsa-controles button { color: #161a23; background: white; border: 1px solid #c6c8cd; border-radius: 2px; min-width: 1.8rem; min-height: 1.8rem; cursor: pointer; }
+.bolsa-controles button:disabled { opacity: .4; cursor: not-allowed; }
+.bolsa-controles .bolsa-retirar { border: 0; text-decoration: underline; font: inherit; font-size: .7rem; margin-left: .4rem; }
+.bolsa-pie { margin-top: auto; padding-top: 1.5rem; }
+.bolsa-pie p { margin: .8rem 0 1.3rem; color: #626977; font-size: .75rem; }
+.bolsa-pie .checkout-volver { display: block; margin: .75rem auto 0; }
+.checkout-sesion-boton { color: #161a23; border: 0; background: transparent; cursor: pointer; font: inherit; font-size: .8rem; margin-right: .5rem; }
+.checkout-sesion-boton:disabled { opacity: .5; cursor: not-allowed; }
+.checkout-sesion { max-width: 30rem; }
+@media (max-width: 48rem) { .checkout-grid { grid-template-columns: 1fr; } }
+@media (max-width: 28rem) { .checkout-datos { grid-template-columns: 1fr; } }
+
+
+/* Confirmación del pedido: vista independiente, basada en la referencia del curso. */
+.checkout.checkout-confirmacion {
+  max-width: 55rem;
+  padding: 3.3rem 1.5rem 3rem;
+  text-align: center;
+  color: #161a23;
+  background: #fff;
+  font-size: 1rem;
+}
+.confirmacion-cabecera { margin: 0 auto 2.2rem; }
+.confirmacion-icono {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin: 0 auto 1.7rem;
+  border-radius: 50%;
+  background: #2835cf;
+  color: #fff;
+}
+.confirmacion-etiqueta {
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-size: .78rem;
+  font-weight: 600;
+  color: #505966;
+}
+.checkout-confirmacion h1 {
+  margin: 1.6rem 0 1rem;
+  font-size: clamp(1.85rem, 4vw, 3rem);
+  line-height: 1.1;
+  font-weight: 900;
+}
+.confirmacion-aviso { color: #59645b; line-height: 1.7; font-size: .88rem; max-width: 43rem; margin: 0 auto; }
+.confirmacion-detalle { max-width: 42rem; box-sizing: border-box; margin: 0 auto; padding: 1.75rem; background: #f2f3f6; text-align: left; }
+.confirmacion-meta { display: grid; gap: .55rem; font-size: .7rem; padding-bottom: .65rem; }
+.confirmacion-lineas { list-style: none; padding: 0; margin: 0; }
+.confirmacion-lineas li, .confirmacion-total { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; border-top: 1px solid #cdd0d0; padding: 1.25rem 0; font-size: .95rem; }
+.confirmacion-lineas li span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.confirmacion-lineas li span:last-child, .confirmacion-total span:last-child { white-space: nowrap; text-align: right; }
+.confirmacion-total { padding-bottom: 1.35rem; }
+.checkout-primario.confirmacion-continuar { width: fit-content; margin: 2rem auto 0; padding: 1rem 1.4rem; font-size: .95rem; text-align: center; }
+@media (max-width: 36rem) {
+  .checkout.checkout-confirmacion { padding: 2rem 1rem; }
+  .confirmacion-detalle { padding: 1rem; }
+  .confirmacion-lineas li, .confirmacion-total { font-size: .83rem; gap: .65rem; }
+}
+
+
+/* Tipografía de la referencia del grupo 3, sin alterar el catálogo original. */
+.checkout, .bolsa-compra {
+  --compra-texto: #191b24;
+  --compra-secundario: #555965;
+  --compra-fuente: 'Source Sans 3', sans-serif;
+  --compra-titulos: 'Barlow Condensed', sans-serif;
+  color: var(--compra-texto);
+  font-family: var(--compra-fuente);
+}
+.checkout h1 {
+  color: var(--compra-texto);
+  font-family: var(--compra-titulos);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: normal;
+}
+/* Título y aviso de la pantalla de compra (no de la confirmación). */
+.checkout:not(.checkout-confirmacion):not(.checkout-sesion) > h1 {
+  font-size: 46px;
+  margin: 30px 0 0;
+}
+.checkout .checkout-aviso {
+  font-family: var(--compra-fuente);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--compra-secundario);
+  max-width: 560px;
+  margin: 20px 0 40px;
+}
+.checkout h2, .checkout-metodos legend {
+  color: var(--compra-texto);
+  font-family: var(--compra-fuente);
+  font-weight: 700;
+}
+.checkout .checkout-campo input,
+.checkout .checkout-campo select {
+  font-family: var(--compra-fuente);
+  color: var(--compra-texto);
+}
+.checkout .checkout-total {
+  color: var(--compra-texto);
+  font-family: var(--compra-fuente);
+  font-size: 17px;
+  font-weight: 400;
+}
+.checkout .checkout-total strong { font-weight: 700; }
+.checkout .checkout-nota, .checkout .checkout-lineas small,
+.checkout .confirmacion-aviso { color: var(--compra-secundario); }
+.checkout .checkout-primario, .checkout .checkout-volver {
+  font-family: var(--compra-fuente);
+}
+@media (max-width: 480px) {
+  .checkout:not(.checkout-confirmacion):not(.checkout-sesion) > h1 {
+    font-size: clamp(32px, 9vw, 46px);
+  }
+}
+
+
+/* Resumen de compra: tipografía del inspector de la tienda de referencia. */
+.checkout .checkout-lineas li > div > strong {
+  display: block;
+  font-family: var(--compra-fuente);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.44;
+  color: var(--compra-texto);
+}
+.checkout .checkout-lineas li > div > small {
+  display: block;
+  font-family: var(--compra-fuente);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.43;
+  color: var(--compra-secundario);
+  margin: 8px 0 0;
+}
+/* El subtotal es un strong en nuestro JSX, aunque la referencia utiliza span. */
+.checkout .checkout-lineas li > strong {
+  font-family: var(--compra-fuente);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--compra-secundario);
+  text-align: right;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
