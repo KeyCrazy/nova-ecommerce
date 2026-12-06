@@ -187,4 +187,57 @@
     gap: 6px;
   }
 }
+
+
+/* Galería de imágenes */
+.producto-individual__galeria {
+  min-width: 0;
+}
+
+.producto-individual__miniaturas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.producto-individual__miniatura {
+  width: 85px;
+  height: 85px;
+  padding: 5px;
+  border: 1px solid var(--border);
+  background: #f0f1f6;
+  cursor: pointer;
+}
+
+.producto-individual__miniatura img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.producto-individual__miniatura.activa {
+  border-color: #263dd4;
+}
+
+/* Envío, garantía y devoluciones */
+.producto-individual__servicios {
+  margin-top: 28px;
+}
+
+.producto-individual__servicio {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.producto-individual__servicio span:last-child {
+  color: var(--text);
+}
+
  

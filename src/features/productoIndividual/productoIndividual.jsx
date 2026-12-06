@@ -1,12 +1,16 @@
 
 import { useEffect, useState } from 'react';
 import { formatearUSD } from '../../utils/formato';
+import { useCarrito } from '../carrito/useCarrito';
 import './productoIndividual.css';
 
-export default function ProductoIndividual({ id, onVolver }) {
+export default function ProductoIndividual({ id, onVolver, onAnadido }) {
   const [producto, setProducto] = useState(null);
+  const [imagenSeleccionada, setImagenSeleccionada] = useState('');
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState('');
+
+  const { anadir } = useCarrito();
 
   useEffect(() => {
     const controller = new AbortController();
@@ -27,6 +31,7 @@ export default function ProductoIndividual({ id, onVolver }) {
 
         const data = await response.json();
         setProducto(data);
+        setImagenSeleccionada(data.thumbnail);
       } catch (err) {
         if (err.name !== 'AbortError') {
           setError(err.message);
@@ -42,6 +47,11 @@ export default function ProductoIndividual({ id, onVolver }) {
 
     return () => controller.abort();
   }, [id]);
+
+  const manejarAnadir = () => {
+    anadir(producto);
+    onAnadido?.();
+  };
 
   if (cargando) {
     return (
@@ -62,6 +72,10 @@ export default function ProductoIndividual({ id, onVolver }) {
     );
   }
 
+  const imagenes = producto.images?.length
+    ? producto.images
+    : [producto.thumbnail];
+
   return (
     <main className="producto-individual">
 
@@ -73,11 +87,33 @@ export default function ProductoIndividual({ id, onVolver }) {
 
       <section className="producto-individual__contenido">
 
-        <div className="producto-individual__imagen">
-          <img
-            src={producto.thumbnail}
-            alt={producto.title}
-          />
+        <div className="producto-individual__galeria">
+
+          <div className="producto-individual__imagen">
+            <img
+              src={imagenSeleccionada}
+              alt={producto.title}
+            />
+          </div>
+
+          <div className="producto-individual__miniaturas">
+            {imagenes.map((imagen, index) => (
+              <button
+                key={index}
+                className={`producto-individual__miniatura ${
+                  imagenSeleccionada === imagen ? 'activa' : ''
+                }`}
+                onClick={() => setImagenSeleccionada(imagen)}
+                aria-label={`Ver imagen ${index + 1}`}
+              >
+                <img
+                  src={imagen}
+                  alt={`${producto.title} ${index + 1}`}
+                />
+              </button>
+            ))}
+          </div>
+
         </div>
 
         <div className="producto-individual__informacion">
@@ -107,10 +143,29 @@ export default function ProductoIndividual({ id, onVolver }) {
 
           <button
             className="producto-individual__volver"
-            onClick={onVolver}
+            onClick={manejarAnadir}
           >
-            Volver al catálogo
+            Añadir a la bolsa
           </button>
+
+          <div className="producto-individual__servicios">
+
+            <div className="producto-individual__servicio">
+              <span>Envío</span>
+              <span>{producto.shippingInformation || 'No disponible'}</span>
+            </div>
+
+            <div className="producto-individual__servicio">
+              <span>Garantía</span>
+              <span>{producto.warrantyInformation || 'No disponible'}</span>
+            </div>
+
+            <div className="producto-individual__servicio">
+              <span>Devoluciones</span>
+              <span>{producto.returnPolicy || 'No disponible'}</span>
+            </div>
+
+          </div>
 
         </div>
       </section>

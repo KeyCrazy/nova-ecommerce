@@ -132,9 +132,10 @@ const volverCatalogo = () => {
       <main className="tienda">
   {productoId ? (
     <ProductoIndividual
-      id={productoId}
-      onVolver={volverCatalogo}
-    />
+    id={productoId}
+    onVolver={volverCatalogo}
+    onAnadido={abrirCarrito}
+/>
   ) : (
     <CatalogoVista
       productos={productos}
