@@ -144,3 +144,19 @@
     white-space: nowrap;
   }
 }
+
+
+
+.navbar__acciones {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+@media (max-width: 720px) {
+  .navbar__acciones {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+}
