@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 import Navbar from '../components/Navbar';
 import CatalogoVista from '../features/catalogo/CatalogoVista';
@@ -20,6 +20,21 @@ function App() {
 
   // Página actual del catálogo.
   const [pagina, setPagina] = useState(1);
+
+  // Panel del carrito: se abre al añadir o al pulsar el icono.
+  const [carritoAbierto, setCarritoAbierto] = useState(false);
+  const abrirCarrito = () => setCarritoAbierto(true);
+  const cerrarCarrito = () => setCarritoAbierto(false);
+
+  // Esc cierra el panel mientras está abierto.
+  useEffect(() => {
+    if (!carritoAbierto) return;
+    const alPulsar = (e) => {
+      if (e.key === 'Escape') setCarritoAbierto(false);
+    };
+    document.addEventListener('keydown', alPulsar);
+    return () => document.removeEventListener('keydown', alPulsar);
+  }, [carritoAbierto]);
 
   // Obtenemos los productos y estados desde el hook del integrante 1.
   const {
@@ -69,39 +84,51 @@ function App() {
             enNavbar
           />
         }
-        acciones={<CarritoContador />}
+        acciones={<CarritoContador onAbrir={abrirCarrito} />}
       />
 
-      {/* Catálogo a la izquierda, resumen del carrito a la derecha. */}
       <main className="tienda">
-        <div className="tienda__catalogo">
-          <CatalogoVista
-            productos={productos}
-            total={total}
-            cargando={cargando}
-            error={error}
-            consulta={consulta}
-            onReintentar={reintentar}
-            onLimpiar={limpiarBusqueda}
-            cantidadSkeletons={limit}
-            paginacion={
-              !cargando && !error && productos.length > 0 ? (
-                <Paginacion
-                  pagina={pagina}
-                  total={total}
-                  limit={limit}
-                  onCambiarPagina={cambiarPagina}
-                  deshabilitada={cargando}
-                />
-              ) : null
-            }
-          />
-        </div>
-
-        <div className="tienda__resumen">
-          <CarritoResumen />
-        </div>
+        <CatalogoVista
+          productos={productos}
+          total={total}
+          cargando={cargando}
+          error={error}
+          consulta={consulta}
+          onReintentar={reintentar}
+          onLimpiar={limpiarBusqueda}
+          onAnadido={abrirCarrito}
+          cantidadSkeletons={limit}
+          paginacion={
+            !cargando && !error && productos.length > 0 ? (
+              <Paginacion
+                pagina={pagina}
+                total={total}
+                limit={limit}
+                onCambiarPagina={cambiarPagina}
+                deshabilitada={cargando}
+              />
+            ) : null
+          }
+        />
       </main>
+
+      {carritoAbierto && (
+        <div
+          className="carrito-overlay"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) cerrarCarrito();
+          }}
+        >
+          <div
+            className="carrito-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Carrito de compras"
+          >
+            <CarritoResumen onCerrar={cerrarCarrito} />
+          </div>
+        </div>
+      )}
     </>
   );
 }

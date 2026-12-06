@@ -1,15 +1,17 @@
 import { useCarrito } from './useCarrito';
 import '../../styles/carrito.css';
 
-export default function CarritoContador() {
+export default function CarritoContador({ onAbrir }) {
   const { unidades } = useCarrito();
   const palabra = unidades === 1 ? 'unidad' : 'unidades';
 
   return (
-    <a
-      href="#carrito"
+    <button
+      type="button"
       className="carrito-contador"
-      aria-label={`Ir al carrito, ${unidades} ${palabra}`}
+      aria-label={`Abrir carrito, ${unidades} ${palabra}`}
+      aria-haspopup="dialog"
+      onClick={onAbrir}
     >
       <svg
         className="carrito-contador__icono"
@@ -35,6 +37,6 @@ export default function CarritoContador() {
       <span className="sr-only" role="status" aria-live="polite">
         {unidades} {palabra} en el carrito
       </span>
-    </a>
+    </button>
   );
 }
