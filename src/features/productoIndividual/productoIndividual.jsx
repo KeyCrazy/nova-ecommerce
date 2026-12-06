@@ -105,10 +105,6 @@ export default function ProductoIndividual({ id, onVolver }) {
             {producto.stock} unidades disponibles
           </p>
 
-          <p className="producto-individual__categoria">
-            Categoría: {producto.category}
-          </p>
-
           <button
             className="producto-individual__volver"
             onClick={onVolver}
