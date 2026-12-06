@@ -7,9 +7,10 @@ import Buscador from '../features/catalogo/buscador';
 import Paginacion from '../features/catalogo/Paginacion';
 import CarritoContador from '../features/carrito/CarritoContador';
 import CarritoResumen from '../features/carrito/CarritoResumen';
-
+import ProductoIndividual from '../features/productoIndividual/productoIndividual.jsx';
 import '../styles/catalogo.css';
 import '../styles/carrito.css';
+
 
 function App() {
   // Texto que el usuario está escribiendo.
@@ -60,6 +61,47 @@ function App() {
     setPagina(1);
   };
 
+  const [productoId, setProductoId] = useState(() => {
+  const coincidencia = window.location.pathname.match(
+    /^\/producto\/(\d+)\/?$/
+  );
+
+  return coincidencia ? coincidencia[1] : null;
+});
+
+  useEffect(() => {
+  const sincronizarRuta = () => {
+    const coincidencia = window.location.pathname.match(
+      /^\/producto\/(\d+)\/?$/
+    );
+
+    setProductoId(coincidencia ? coincidencia[1] : null);
+  };
+
+  window.addEventListener('popstate', sincronizarRuta);
+
+  return () => {
+    window.removeEventListener('popstate', sincronizarRuta);
+  };
+}, []);
+
+const abrirProducto = (producto) => {
+  window.history.pushState(
+    {},
+    '',
+    `/producto/${producto.id}`
+  );
+
+  setProductoId(String(producto.id));
+  window.scrollTo(0, 0);
+};
+
+const volverCatalogo = () => {
+  window.history.pushState({}, '', '/');
+  setProductoId(null);
+  window.scrollTo(0, 0);
+};
+
   // Cambia de página sin permitir números fuera del rango.
   const cambiarPagina = (nuevaPagina) => {
     const totalPaginas = Math.ceil(total / limit);
@@ -88,29 +130,37 @@ function App() {
       />
 
       <main className="tienda">
-        <CatalogoVista
-          productos={productos}
-          total={total}
-          cargando={cargando}
-          error={error}
-          consulta={consulta}
-          onReintentar={reintentar}
-          onLimpiar={limpiarBusqueda}
-          onAnadido={abrirCarrito}
-          cantidadSkeletons={limit}
-          paginacion={
-            !cargando && !error && productos.length > 0 ? (
-              <Paginacion
-                pagina={pagina}
-                total={total}
-                limit={limit}
-                onCambiarPagina={cambiarPagina}
-                deshabilitada={cargando}
-              />
-            ) : null
-          }
-        />
-      </main>
+  {productoId ? (
+    <ProductoIndividual
+      id={productoId}
+      onVolver={volverCatalogo}
+    />
+  ) : (
+    <CatalogoVista
+      productos={productos}
+      total={total}
+      cargando={cargando}
+      error={error}
+      consulta={consulta}
+      onReintentar={reintentar}
+      onLimpiar={limpiarBusqueda}
+      onAnadido={abrirCarrito}
+      onVerProducto={abrirProducto}
+      cantidadSkeletons={limit}
+      paginacion={
+        !cargando && !error && productos.length > 0 ? (
+          <Paginacion
+            pagina={pagina}
+            total={total}
+            limit={limit}
+            onCambiarPagina={cambiarPagina}
+            deshabilitada={cargando}
+          />
+        ) : null
+      }
+    />
+  )}
+</main>
 
       {carritoAbierto && (
         <div

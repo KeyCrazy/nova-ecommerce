@@ -1,0 +1,138 @@
+
+.producto-individual {
+  width: min(100% - 40px, 1550px);
+  margin: 0 auto;
+  padding: 20px 0 60px;
+  color: #202127;
+  background: #fff;
+}
+
+body:has(.producto-individual) {
+  background-color: #fff;
+}
+
+.producto-individual__migas {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 40px;
+  font-size: 14px;
+  color: #686868;
+}
+
+.producto-individual__migas button {
+  border: none;
+  background: none;
+  padding: 0;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.producto-individual__contenido {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 7%;
+  align-items: start;
+}
+
+.producto-individual__imagen {
+  background: #f1f2f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 550px;
+}
+
+.producto-individual__imagen img {
+  width: 100%;
+  height: 550px;
+  object-fit: contain;
+}
+
+.producto-individual__informacion {
+  padding-top: 35px;
+}
+
+.producto-individual__marca {
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.producto-individual__informacion h1 {
+  font-size: clamp(25px, 3vw, 44px);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.producto-individual__valoracion {
+  color:#555965;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.producto-individual__valoracion span {
+  font-size: 14px;
+}
+
+.producto-individual__precio {
+  font-size: 32px;
+  font-weight: bold;
+  margin: 50px 0 35px;
+}
+
+.producto-individual__descripcion {
+  line-height: 1.8;
+  color: #555965;
+  margin-bottom: 30px;
+}
+
+.producto-individual__stock,
+.producto-individual__categoria {
+  color: #666;
+  margin-bottom: 22px;
+}
+
+.producto-individual__volver {
+  width: 100%;
+  padding: 17px;
+  margin-top: 15px;
+  background: #293ed4;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.producto-individual__volver:hover {
+  opacity: 0.9;
+}
+
+.producto-individual.estado {
+  padding: 60px 0;
+}
+
+@media (max-width: 768px) {
+  .producto-individual__contenido {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .producto-individual__imagen {
+    min-height: 320px;
+  }
+
+  .producto-individual__imagen img {
+    height: 320px;
+  }
+
+  .producto-individual__informacion {
+    padding-top: 10px;
+  }
+
+  .producto-individual__precio {
+    margin: 30px 0 20px;
+  }
+}
