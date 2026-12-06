@@ -55,6 +55,7 @@ export default function ProductoIndividual({ id, onVolver, onAnadido }) {
   };
 
   const manejarFavorito = () => {
+    if (!producto) return;
     alternarFavorito(producto);
   };
 
@@ -78,8 +79,8 @@ export default function ProductoIndividual({ id, onVolver, onAnadido }) {
   }
 
   const favorito = favoritos.some(
-  (item) => String(item.id) === String(producto.id)
-);
+    (item) => String(item.id) === String(producto.id)
+  );
 
   const imagenes = producto.images?.length
     ? producto.images
@@ -192,4 +193,3 @@ export default function ProductoIndividual({ id, onVolver, onAnadido }) {
     </main>
   );
 }
-

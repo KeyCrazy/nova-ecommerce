@@ -25,12 +25,18 @@ export function FavoritosProvider({ children }) {
   };
 
   const esFavorito = (id) =>
-    favoritos.some((producto) => producto.id === id);
+    favoritos.some(
+      (producto) => String(producto.id) === String(id)
+    );
 
   const alternarFavorito = (producto) => {
-    if (esFavorito(producto.id)) {
+    const yaEsFavorito = esFavorito(producto.id);
+
+    if (yaEsFavorito) {
       guardarFavoritos(
-        favoritos.filter((item) => item.id !== producto.id)
+        favoritos.filter(
+          (item) => String(item.id) !== String(producto.id)
+        )
       );
     } else {
       guardarFavoritos([...favoritos, producto]);
