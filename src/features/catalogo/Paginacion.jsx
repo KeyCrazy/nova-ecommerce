@@ -1,5 +1,5 @@
 
-import './Paginacion.css';
+import './paginacion.css';
 
 function Paginacion({
   pagina,

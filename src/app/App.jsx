@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 
 import Navbar from '../components/Navbar';
@@ -6,8 +5,11 @@ import CatalogoVista from '../features/catalogo/CatalogoVista';
 import { useCatalogo } from '../features/catalogo/useCatalogo';
 import Buscador from '../features/catalogo/buscador';
 import Paginacion from '../features/catalogo/Paginacion';
+import CarritoContador from '../features/carrito/CarritoContador';
+import CarritoResumen from '../features/carrito/CarritoResumen';
 
 import '../styles/catalogo.css';
+import '../styles/carrito.css';
 
 function App() {
   // Texto que el usuario está escribiendo.
@@ -67,30 +69,38 @@ function App() {
             enNavbar
           />
         }
+        acciones={<CarritoContador />}
       />
 
-      <main className="contenedor">
-        <CatalogoVista
-          productos={productos}
-          total={total}
-          cargando={cargando}
-          error={error}
-          consulta={consulta}
-          onReintentar={reintentar}
-          onLimpiar={limpiarBusqueda}
-          cantidadSkeletons={limit}
-          paginacion={
-            !cargando && !error && productos.length > 0 ? (
-              <Paginacion
-                pagina={pagina}
-                total={total}
-                limit={limit}
-                onCambiarPagina={cambiarPagina}
-                deshabilitada={cargando}
-              />
-            ) : null
-          }
-        />
+      {/* Catálogo a la izquierda, resumen del carrito a la derecha. */}
+      <main className="tienda">
+        <div className="tienda__catalogo">
+          <CatalogoVista
+            productos={productos}
+            total={total}
+            cargando={cargando}
+            error={error}
+            consulta={consulta}
+            onReintentar={reintentar}
+            onLimpiar={limpiarBusqueda}
+            cantidadSkeletons={limit}
+            paginacion={
+              !cargando && !error && productos.length > 0 ? (
+                <Paginacion
+                  pagina={pagina}
+                  total={total}
+                  limit={limit}
+                  onCambiarPagina={cambiarPagina}
+                  deshabilitada={cargando}
+                />
+              ) : null
+            }
+          />
+        </div>
+
+        <div className="tienda__resumen">
+          <CarritoResumen />
+        </div>
       </main>
     </>
   );

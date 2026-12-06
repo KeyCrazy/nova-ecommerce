@@ -1,9 +1,6 @@
-const formatoPrecio = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "USD",
-});
+import { formatearUSD } from "../utils/formato";
 
-export default function ProductoCard({ producto }) {
+export default function ProductoCard({ producto, onAnadir }) {
   return (
     <article className="producto-card">
       <div className="producto-card__imagen">
@@ -17,9 +14,18 @@ export default function ProductoCard({ producto }) {
       </div>
       <div className="producto-card__cuerpo">
         <h3 className="producto-card__titulo">{producto.title}</h3>
-        <p className="producto-card__precio">
-          {formatoPrecio.format(producto.price)}
-        </p>
+        <p className="producto-card__precio">{formatearUSD(producto.price)}</p>
+
+        {onAnadir && (
+          <button
+            type="button"
+            className="producto-card__anadir"
+            aria-label={`Añadir ${producto.title} al carrito`}
+            onClick={() => onAnadir(producto)}
+          >
+            Añadir
+          </button>
+        )}
       </div>
     </article>
   );

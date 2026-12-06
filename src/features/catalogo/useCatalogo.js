@@ -11,17 +11,16 @@ const LIMIT = 6;
  * @param {number} opciones.pagina  Página actual (empieza en 1)
  */
 export function useCatalogo({ q = '', pagina = 1 } = {}) {
-  const [productos, setProductos] = useState([]);
-  const [total, setTotal] = useState(0);
-  const [cargando, setCargando] = useState(true);
-  const [error, setError] = useState(null);
   const [intento, setIntento] = useState(0);
+
+  // Último resultado recibido, etiquetado con la petición que lo generó.
+  const [resultado, setResultado] = useState(null);
+
+  // Identifica la petición actual (búsqueda + página + reintento).
+  const clave = `${q}|${pagina}|${intento}`;
 
   useEffect(() => {
     const controller = new AbortController();
-
-    setCargando(true);
-    setError(null);
 
     obtenerProductos({
       q,
@@ -31,29 +30,38 @@ export function useCatalogo({ q = '', pagina = 1 } = {}) {
     })
       .then((data) => {
         if (controller.signal.aborted) return;
-        setProductos(data.products);
-        setTotal(data.total);
+        setResultado({
+          clave,
+          productos: data.products,
+          total: data.total,
+          error: null,
+        });
       })
       .catch((err) => {
         if (err.name === 'AbortError' || controller.signal.aborted) return;
-        setError(err.message || 'Ocurrió un error al cargar los productos');
-      })
-      .finally(() => {
-        if (controller.signal.aborted) return;
-        setCargando(false);
+        setResultado({
+          clave,
+          productos: [],
+          total: 0,
+          error: err.message || 'Ocurrió un error al cargar los productos',
+        });
       });
 
     // Limpieza: cancela la petición anterior al cambiar dependencias o desmontar
     return () => controller.abort();
-  }, [q, pagina, intento]);
+  }, [q, pagina, intento, clave]);
 
   const reintentar = () => setIntento((n) => n + 1);
 
+  // Derivados: si el resultado guardado no es de la petición actual, estamos cargando.
+  const cargando = resultado?.clave !== clave;
+  const actual = cargando ? null : resultado;
+
   return {
-    productos,
-    total,
+    productos: actual?.productos ?? [],
+    total: actual?.total ?? 0,
     cargando,
-    error,
+    error: actual?.error ?? null,
     reintentar,
     limit: LIMIT,
   };
