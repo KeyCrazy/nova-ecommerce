@@ -1,0 +1,34 @@
+antes:
+p1. dudosa
+performance: 88
+Largest Contentful Paint (LCP): 3.6 s
+Cumulative Layout Shift (CLS): 0
+Total blocking Time (TBT): 10 ms
+
+p2.
+performance: 85
+LCP: 4 s
+CLS: 0.027
+TBT: 40 ms
+
+p3.
+performance: 89
+LCP: 3.5 s
+CLS: 0.027
+TBT: 20 ms
+
+p4.
+performance: 91
+LCP: 3.3 s
+CLS: 0.027
+TBT: 30 ms
+
+medicion en network
+
+14 peticiones
+218 kB transferidos
+
+peticion mobile accesories
+
+size: 4.7kB
+time: 224 ms
