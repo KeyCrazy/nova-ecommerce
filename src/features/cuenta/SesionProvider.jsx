@@ -34,19 +34,22 @@ export function SesionProvider({ children }) {
       dispatch({ type: ACCIONES.CERRAR });
     }
 
+    // Devuelve 'valida' | 'invalida' | 'sin-conexion'
     async function verificarSesion() {
-      if (!tokenRef.current) return false;
+      if (!tokenRef.current) return 'invalida';
 
       try {
         const perfil = await obtenerPerfil(tokenRef.current);
         dispatch({ type: ACCIONES.AUTENTICAR, usuario: perfil });
-        return true;
+        return 'valida';
       } catch (error) {
         if (error.tipo === 'sesion-invalida') {
           tokenRef.current = null;
           dispatch({ type: ACCIONES.FALLAR, tipoError: 'sesion-invalida' });
+          return 'invalida';
         }
-        return false;
+        // Fallo de red: no se pudo comprobar, pero eso no invalida la sesión.
+        return 'sin-conexion';
       }
     }
 

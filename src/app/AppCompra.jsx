@@ -10,9 +10,19 @@ import Checkout from '../features/checkout/Checkout';
 import ProductoIndividual from '../features/productoIndividual/productoIndividual.jsx';
 import Favoritos from '../features/favoritos/favoritos.jsx';
 import { useFavoritos } from '../features/favoritos/favoritosContext.jsx';
+import Cuenta from '../features/cuenta/Cuenta.jsx';
+import { useSesion } from '../features/cuenta/useSesion';
 import '../styles/catalogo.css';
 import '../styles/carrito.css';
 import '../features/favoritos/favoritos.css';
+
+const RUTAS = { catalogo: '/', favoritos: '/favoritos', cuenta: '/cuenta' };
+
+function vistaDeRuta(ruta) {
+  if (ruta === RUTAS.favoritos) return 'favoritos';
+  if (ruta === RUTAS.cuenta) return 'cuenta';
+  return 'catalogo';
+}
 
 export default function AppCompra() {
   const [texto, setTexto] = useState('');
@@ -23,10 +33,11 @@ export default function AppCompra() {
   const [pedidoEnCurso, setPedidoEnCurso] = useState(false);
   const [categoria, setCategoria] = useState('accesorios');
   const { cantidadFavoritos } = useFavoritos();
+  const { estado: estadoSesion, usuario, verificarSesion } = useSesion();
+  // true cuando alguien intentó comprar sin sesión y lo mandamos a iniciarla
+  const [compraPendiente, setCompraPendiente] = useState(false);
 
-  const [vista, setVista] = useState(
-    window.location.pathname === '/favoritos' ? 'favoritos' : 'catalogo'
-  );
+  const [vista, setVista] = useState(() => vistaDeRuta(window.location.pathname));
   const [vistaAnterior, setVistaAnterior] = useState('catalogo');
   const [productoId, setProductoId] = useState(() => {
     const coincidencia = window.location.pathname.match(/^\/producto\/(\d+)\/?$/);
@@ -51,7 +62,7 @@ export default function AppCompra() {
       const ruta = window.location.pathname;
       const coincidencia = ruta.match(/^\/producto\/(\d+)\/?$/);
       setProductoId(coincidencia ? coincidencia[1] : null);
-      if (!coincidencia) setVista(ruta === '/favoritos' ? 'favoritos' : 'catalogo');
+      if (!coincidencia) setVista(vistaDeRuta(ruta));
       setCarritoAbierto(false);
     }
     window.addEventListener('popstate', sincronizarRuta);
@@ -59,8 +70,9 @@ export default function AppCompra() {
   }, []);
 
   function irColeccion(destino = 'catalogo') {
-    const ruta = destino === 'favoritos' ? '/favoritos' : '/';
+    const ruta = RUTAS[destino] ?? '/';
     if (window.location.pathname !== ruta) window.history.pushState({}, '', ruta);
+    if (destino !== 'cuenta') setCompraPendiente(false);
     setVista(destino);
     setProductoId(null);
     window.scrollTo(0, 0);
@@ -77,6 +89,12 @@ export default function AppCompra() {
     if (comprando) return;
     cerrarCarrito();
     irColeccion(vista === 'favoritos' && !productoId ? 'catalogo' : 'favoritos');
+  }
+
+  function abrirCuenta() {
+    if (comprando) return;
+    cerrarCarrito();
+    irColeccion('cuenta');
   }
 
   function volverCatalogo() {
@@ -103,8 +121,25 @@ export default function AppCompra() {
     }
   }
 
-  function continuarCompra() {
+  // El checkout solo se abre con una sesión que el servidor confirma.
+  // Ocultar el botón no basta: se vuelve a consultar /auth/me.
+  async function continuarCompra() {
     cerrarCarrito();
+    const resultado = estadoSesion === 'autenticado' ? await verificarSesion() : 'invalida';
+
+    if (resultado === 'invalida') {
+      irColeccion('cuenta');
+      setCompraPendiente(true);
+      return;
+    }
+    // 'valida' o 'sin-conexion': un fallo de red no invalida la sesión;
+    // si sigue sin conexión, el propio checkout mostrará el error al enviar.
+    irColeccion();
+    setComprando(true);
+  }
+
+  function retomarCompra() {
+    setCompraPendiente(false);
     irColeccion();
     setComprando(true);
   }
@@ -153,13 +188,27 @@ export default function AppCompra() {
               <span>Favoritos</span>
               <span className="favoritos-boton__numero">{cantidadFavoritos}</span>
             </button>
+            <button
+              type="button"
+              className={`favoritos-boton ${vista === 'cuenta' && !productoId && !comprando ? 'favoritos-boton--activo' : ''}`}
+              onClick={abrirCuenta}
+              disabled={comprando}
+              aria-label={estadoSesion === 'autenticado' ? `Cuenta de ${usuario.nombre}` : 'Iniciar sesión'}
+            >
+              <svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" strokeWidth="1.8" />
+                <path d="M4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              </svg>
+              <span>{estadoSesion === 'autenticado' ? usuario.nombre.split(' ')[0] : 'Cuenta'}</span>
+            </button>
             <CarritoContador onAbrir={() => { if (!comprando) abrirCarrito(); }} />
           </>
         }
       />
 
-      {comprando ? (
+      {comprando && estadoSesion === 'autenticado' ? (
         <Checkout
+          usuarioId={usuario.id}
           onEnvioCambio={setPedidoEnCurso}
           onVolver={() => { setComprando(false); irColeccion(); }}
         />
@@ -173,6 +222,22 @@ export default function AppCompra() {
             />
           ) : vista === 'favoritos' ? (
             <Favoritos onVerProducto={abrirProducto} onAnadido={abrirCarrito} />
+          ) : vista === 'cuenta' ? (
+            <>
+              {compraPendiente && estadoSesion !== 'autenticado' && (
+                <p className="checkout-aviso cuenta-pendiente" role="status">
+                  Inicia sesión con la cuenta de prueba para continuar con tu compra.
+                </p>
+              )}
+              <Cuenta />
+              {compraPendiente && estadoSesion === 'autenticado' && (
+                <div className="cuenta-pendiente">
+                  <button type="button" className="checkout-primario" onClick={retomarCompra}>
+                    Continuar con la compra
+                  </button>
+                </div>
+              )}
+            </>
           ) : (
             <CatalogoVista
               productos={productos}
