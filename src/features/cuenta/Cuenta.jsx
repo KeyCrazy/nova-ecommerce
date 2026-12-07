@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSesion } from './useSesion';
 import '../../styles/checkout.css';
 import './cuenta.css';
 
@@ -10,18 +11,7 @@ const MENSAJES_ERROR = {
 };
 
 export default function Cuenta() {
-  // TEMPORAL: se cambia por useSesion() al integrar
-  const { estado, usuario, tipoError, entrar, cerrarSesion } = {
-    estado: 'invitado',
-    usuario: {
-      id: 1,
-      nombre: 'Emily Johnson',
-      correo: 'emily.johnson@x.dummyjson.com',
-    },
-    tipoError: null,
-    entrar: async () => {},
-    cerrarSesion: () => {},
-  };
+  const { estado, usuario, tipoError, entrar, cerrarSesion } = useSesion();
 
   const [nombreUsuario, setNombreUsuario] = useState('');
   const [clave, setClave] = useState('');
