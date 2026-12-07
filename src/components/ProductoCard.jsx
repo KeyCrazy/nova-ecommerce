@@ -4,7 +4,8 @@ import { useFavoritos } from "../features/favoritos/favoritosContext.jsx";
 export default function ProductoCard({
   producto,
   onAnadir,
-  onVerProducto
+  onVerProducto,
+  prioritaria
 }) {
   const { esFavorito, alternarFavorito } = useFavoritos();
   const favorito = esFavorito(producto.id);
@@ -33,7 +34,8 @@ export default function ProductoCard({
           alt={producto.title}
           width="300"
           height="300"
-          loading="lazy"
+          loading={prioritaria ? 'eager' : 'lazy'}
+          fetchPriority={prioritaria ? 'high' : 'auto'}
         />
 
         <button
