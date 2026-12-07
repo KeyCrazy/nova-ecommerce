@@ -16,12 +16,13 @@ export function CatalogoGrid({
 
   return (
     <div className="catalogo-grid">
-      {productos.map((producto) => (
+      {productos.map((producto, indice) => (
         <ProductoCard
           key={producto.id}
           producto={producto}
           onAnadir={manejarAnadir}
           onVerProducto={onVerProducto}
+          prioritaria={indice < 3}
         />
       ))}
     </div>
