@@ -121,8 +121,7 @@ export default function AppCompra() {
     }
   }
 
-  // El checkout solo se abre con una sesión que el servidor confirma.
-  // Ocultar el botón no basta: se vuelve a consultar /auth/me.
+
   async function continuarCompra() {
     cerrarCarrito();
     const resultado = estadoSesion === 'autenticado' ? await verificarSesion() : 'invalida';
@@ -132,8 +131,7 @@ export default function AppCompra() {
       setCompraPendiente(true);
       return;
     }
-    // 'valida' o 'sin-conexion': un fallo de red no invalida la sesión;
-    // si sigue sin conexión, el propio checkout mostrará el error al enviar.
+
     irColeccion();
     setComprando(true);
   }
