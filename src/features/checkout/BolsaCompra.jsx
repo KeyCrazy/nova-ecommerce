@@ -31,7 +31,7 @@ export default function BolsaCompra({ onCerrar, onComprar }) {
           <ul className="bolsa-lineas">
             {lineas.map(linea => (
               <li key={linea.id}>
-                <img src={linea.thumbnail} alt="" />
+                <img src={linea.thumbnail} alt="" width="80" height="80"/>
                 <div>
                   <strong>{linea.title}</strong>
                   <p>{formatearUSD(linea.price)} USD</p>

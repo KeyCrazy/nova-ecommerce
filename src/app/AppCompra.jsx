@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import Navbar from '../components/Navbar';
 import CatalogoVista from '../features/catalogo/CatalogoVista';
 import { useCatalogoCompra } from '../features/checkout/useCatalogoCompra';
@@ -6,9 +6,6 @@ import Buscador from '../features/catalogo/buscador';
 import Paginacion from '../features/catalogo/Paginacion';
 import CarritoContador from '../features/carrito/CarritoContador';
 import BolsaCompra from '../features/checkout/BolsaCompra';
-import Checkout from '../features/checkout/Checkout';
-import ProductoIndividual from '../features/productoIndividual/productoIndividual.jsx';
-import Favoritos from '../features/favoritos/favoritos.jsx';
 import { useFavoritos } from '../features/favoritos/favoritosContext.jsx';
 import Cuenta from '../features/cuenta/Cuenta.jsx';
 import { useSesion } from '../features/cuenta/useSesion';
@@ -16,11 +13,18 @@ import '../styles/catalogo.css';
 import '../styles/carrito.css';
 import '../features/favoritos/favoritos.css';
 
-const RUTAS = { catalogo: '/', favoritos: '/favoritos', cuenta: '/cuenta' };
+// Vistas que no salen al entrar: se descargan solo cuando se abren.
+const Checkout = lazy(() => import('../features/checkout/Checkout'));
+const ProductoIndividual = lazy(() => import('../features/productoIndividual/productoIndividual.jsx'));
+const Favoritos = lazy(() => import('../features/favoritos/favoritos.jsx'));
+const RegistroMediciones = lazy(() => import('../features/mediciones/RegistroMediciones.jsx'));
+
+const RUTAS = { catalogo: '/', favoritos: '/favoritos', cuenta: '/cuenta', mediciones: '/mediciones' };
 
 function vistaDeRuta(ruta) {
   if (ruta === RUTAS.favoritos) return 'favoritos';
   if (ruta === RUTAS.cuenta) return 'cuenta';
+  if (ruta === RUTAS.mediciones) return 'mediciones';
   return 'catalogo';
 }
 
@@ -91,6 +95,12 @@ export default function AppCompra() {
     irColeccion(vista === 'favoritos' && !productoId ? 'catalogo' : 'favoritos');
   }
 
+  function abrirMediciones() {
+    if (comprando) return;
+    cerrarCarrito();
+    irColeccion('mediciones');
+  }
+
   function abrirCuenta() {
     if (comprando) return;
     cerrarCarrito();
@@ -151,10 +161,11 @@ export default function AppCompra() {
     irColeccion();
   }
 
-  return (
+  return (  
     <>
       <Navbar
         categoriaActiva={categoria}
+        onMediciones={comprando ? null : abrirMediciones}
         onCategoria={cambiarCategoria}
         buscador={
           <Buscador
@@ -203,7 +214,7 @@ export default function AppCompra() {
           </>
         }
       />
-
+      <Suspense fallback={<p className="cargando">Cargando…</p>}>
       {comprando && estadoSesion === 'autenticado' ? (
         <Checkout
           usuarioId={usuario.id}
@@ -220,6 +231,8 @@ export default function AppCompra() {
             />
           ) : vista === 'favoritos' ? (
             <Favoritos onVerProducto={abrirProducto} onAnadido={abrirCarrito} />
+          ) : vista === 'mediciones' ? (
+            <RegistroMediciones />
           ) : vista === 'cuenta' ? (
             <>
               {compraPendiente && estadoSesion !== 'autenticado' && (
@@ -263,7 +276,7 @@ export default function AppCompra() {
           )}
         </main>
       )}
-
+      </Suspense>
       {carritoAbierto && (
         <div className="carrito-overlay" onClick={e => {
           if (e.target === e.currentTarget) cerrarCarrito();

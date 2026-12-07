@@ -13,12 +13,20 @@ function Navbar({
   onCategoria = () => {},
   buscador = null,
   acciones = null,
+  onMediciones = null,
 }) {
   return (
     <header className="navbar">
       <div className="navbar__aviso">
         <span>Compra de práctica · Precios en USD</span>
-        <a href="#inicio">Proyecto del curso / 10 exposiciones</a>
+        <span className="navbar__aviso-enlaces">
+          {onMediciones && (
+            <button type="button" className="navbar__aviso-boton" onClick={onMediciones}>
+              Registro de mediciones
+            </button>
+          )}
+          <a href="#inicio">Proyecto del curso / 10 exposiciones</a>
+        </span>
       </div>
 
       <div className="navbar__principal">
