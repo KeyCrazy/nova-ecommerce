@@ -17,12 +17,14 @@ import '../features/favoritos/favoritos.css';
 const Checkout = lazy(() => import('../features/checkout/Checkout'));
 const ProductoIndividual = lazy(() => import('../features/productoIndividual/productoIndividual.jsx'));
 const Favoritos = lazy(() => import('../features/favoritos/favoritos.jsx'));
+const RegistroMediciones = lazy(() => import('../features/mediciones/RegistroMediciones.jsx'));
 
-const RUTAS = { catalogo: '/', favoritos: '/favoritos', cuenta: '/cuenta' };
+const RUTAS = { catalogo: '/', favoritos: '/favoritos', cuenta: '/cuenta', mediciones: '/mediciones' };
 
 function vistaDeRuta(ruta) {
   if (ruta === RUTAS.favoritos) return 'favoritos';
   if (ruta === RUTAS.cuenta) return 'cuenta';
+  if (ruta === RUTAS.mediciones) return 'mediciones';
   return 'catalogo';
 }
 
@@ -93,6 +95,12 @@ export default function AppCompra() {
     irColeccion(vista === 'favoritos' && !productoId ? 'catalogo' : 'favoritos');
   }
 
+  function abrirMediciones() {
+    if (comprando) return;
+    cerrarCarrito();
+    irColeccion('mediciones');
+  }
+
   function abrirCuenta() {
     if (comprando) return;
     cerrarCarrito();
@@ -157,6 +165,7 @@ export default function AppCompra() {
     <>
       <Navbar
         categoriaActiva={categoria}
+        onMediciones={comprando ? null : abrirMediciones}
         onCategoria={cambiarCategoria}
         buscador={
           <Buscador
@@ -222,6 +231,8 @@ export default function AppCompra() {
             />
           ) : vista === 'favoritos' ? (
             <Favoritos onVerProducto={abrirProducto} onAnadido={abrirCarrito} />
+          ) : vista === 'mediciones' ? (
+            <RegistroMediciones />
           ) : vista === 'cuenta' ? (
             <>
               {compraPendiente && estadoSesion !== 'autenticado' && (

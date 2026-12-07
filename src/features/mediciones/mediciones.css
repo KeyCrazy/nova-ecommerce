@@ -1,0 +1,191 @@
+.mediciones {
+  box-sizing: border-box;
+  width: min(68rem, 100%);
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+  color: #161a23;
+  font-size: 0.9rem;
+}
+
+.mediciones h1 {
+  margin: 1.5rem 0 1rem;
+  font-family: 'Arial Narrow', 'Impact', sans-serif;
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.mediciones h2 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 750;
+}
+
+.mediciones-nota {
+  max-width: 46rem;
+  margin-bottom: 2rem;
+  padding: 0.9rem 1rem;
+  border-left: 4px solid #161a23;
+  background: #f2f3f6;
+  color: #3d434f;
+  line-height: 1.6;
+}
+
+.mediciones-tabla-contenedor {
+  overflow-x: auto;
+}
+
+.mediciones-tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.mediciones-tabla th,
+.mediciones-tabla td {
+  padding: 0.7rem 0.6rem;
+  border-bottom: 1px solid #e1e3e8;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.mediciones-tabla thead th {
+  background: #f2f3f6;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.mediciones-metrica {
+  display: block;
+  font-weight: 650;
+}
+
+.mediciones-meta {
+  display: block;
+  margin-top: 0.15rem;
+  color: #59616d;
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.mediciones-campo {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.mediciones-campo input {
+  box-sizing: border-box;
+  width: 6.5rem;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid #c9cdd4;
+  border-radius: 0;
+  background: #fff;
+  color: #161a23;
+  font: inherit;
+  text-align: right;
+}
+
+.mediciones-campo--texto input {
+  width: 100%;
+  min-width: 14rem;
+  text-align: left;
+}
+
+.mediciones-campo input:focus-visible {
+  outline: 2px solid #161a23;
+  outline-offset: 1px;
+}
+
+.mediciones-unidad {
+  min-width: 1.6rem;
+  color: #59616d;
+  font-size: 0.8rem;
+}
+
+.mediciones-cambio {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.mediciones-cambio--mejora {
+  color: #137333;
+}
+
+.mediciones-cambio--empeora {
+  color: #b3261e;
+}
+
+.mediciones-cambio--igual,
+.mediciones-vacio {
+  color: #59616d;
+}
+
+.mediciones-vaciar {
+  margin-top: 1rem;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border: 1px solid #161a23;
+  background: transparent;
+  color: #161a23;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mediciones-protocolo {
+  max-width: 46rem;
+  margin-top: 1rem;
+  line-height: 1.6;
+}
+
+.mediciones-protocolo ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.mediciones-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* En celular cada métrica se vuelve una tarjeta */
+@media (max-width: 48rem) {
+  .mediciones-tabla thead {
+    display: none;
+  }
+
+  .mediciones-tabla tr {
+    display: grid;
+    gap: 0.4rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid #e1e3e8;
+  }
+
+  .mediciones-tabla th,
+  .mediciones-tabla td {
+    padding: 0;
+    border: 0;
+  }
+
+  .mediciones-tabla td {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .mediciones-tabla td::before {
+    content: attr(data-etiqueta);
+    color: #59616d;
+    font-size: 0.8rem;
+  }
+
+  .mediciones-campo--texto input {
+    min-width: 0;
+  }
+}

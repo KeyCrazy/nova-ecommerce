@@ -35,6 +35,24 @@
   color: #fff;
   text-decoration: underline;
 }
+.navbar__aviso-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+.navbar__aviso-boton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.navbar__aviso-boton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 
 /* Logo + buscador */
 .navbar__principal {
